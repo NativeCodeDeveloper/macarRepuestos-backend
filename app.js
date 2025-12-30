@@ -11,6 +11,8 @@ import mercadoPagoRouter from "./view/mercadoPagoRoutes.js";
 import pedidosRoutes from "./view/pedidosRoutes.js";
 import cuponesRoutes from "./view/cuponesRoutes.js";
 import correosRoutes from "./view/correosRoutes.js";
+import cloudflareRoutes from "./view/CloudflareRoutes.js";
+
 
 const app = express();
 app.use(express.json());
@@ -28,6 +30,7 @@ app.use(cors(corsConfig));
 
 app.get("/", (req, res) => { res.send("Hola mundo"); });
 app.use("/pedidos", pedidosRoutes);
+app.use("/cloudflare", cloudflareRoutes);
 app.use("/correo", correosRoutes);
 app.use("/cupon", cuponesRoutes);
 app.use("/pagosMercadoPago", mercadoPagoRouter);

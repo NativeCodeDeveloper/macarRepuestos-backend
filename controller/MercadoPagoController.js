@@ -401,6 +401,7 @@ async function enviarComprobanteCompraInterno({ cliente, venta, productos }) {
     ` : '';
 
     const merchantOrderLine = venta.merchant_order_id ? `<p><strong>Merchant Order ID:</strong> ${venta.merchant_order_id}</p>` : '';
+    const nombreEmpresa = process.env.NOMBRE_EMPRESA;
 
     try {
         const resp = await fetch("https://api.brevo.com/v3/smtp/email", {
@@ -411,7 +412,7 @@ async function enviarComprobanteCompraInterno({ cliente, venta, productos }) {
             },
             body: JSON.stringify({
                 sender: {
-                    name: "Macar Repuestos",
+                    name: nombreEmpresa,
                     email: "contacto@nativecode.cl",
                 },
                 to: [
@@ -420,12 +421,12 @@ async function enviarComprobanteCompraInterno({ cliente, venta, productos }) {
                 ],
                 replyTo: {
                     email: "contacto@nativecode.cl",
-                    name: "Soporte Macar Repuestos",
+                    name: nombreEmpresa,
                 },
                 subject: `Comprobante de compra #${venta.codigo || venta.id || ""}`,
                 htmlContent: `
                     <h2>Gracias por tu compra, ${cliente.nombre}</h2>
-                    <p>Este es el comprobante de tu compra realizada en <strong>Macar Repuestos</strong>.</p>
+                    <p>Este es el comprobante de tu compra realizada en <strong>nombreEmpresa</strong>.</p>
 
                     <h3>Datos de la compra</h3>
                     <p><strong>Código de pedido:</strong> ${venta.codigo || "-"}<br/>
@@ -454,7 +455,7 @@ async function enviarComprobanteCompraInterno({ cliente, venta, productos }) {
                         Total pagado: $${totalTexto} CLP
                     </h3>
 
-                    <p>Ante cualquier duda sobre tu compra, puedes responder a este correo.</p>
+                    <p>Ante cualquier duda sobre tu compra, puedes contactarnos atravez de nuestros canales de contacto.</p>
                 `,
             }),
         });
@@ -532,16 +533,16 @@ async function enviarNotificacionCompraDueno({ cliente, venta, productos }) {
                     email: "contacto@nativecode.cl",
                 },
                 to: [
-                    { email: CORREO_RECEPTOR, name: "Dueño Macar Repuestos" },
+                    { email: CORREO_RECEPTOR, name: "Administrador/a" },
                     { email: "contacto@nativecode.cl", name: "NativeCode" },
                 ],
                 replyTo: {
                     email: "contacto@nativecode.cl",
-                    name: "Soporte Macar Repuestos",
+                    name: "Soporte",
                 },
                 subject: `Nueva compra realizada - Comprobante #${venta.codigo || venta.id || ""}`,
                 htmlContent: `
-                    <h2>Se ha realizado una nueva compra a través de ProSuite.</h2>
+                    <h2>Se ha realizado una nueva compra a través de E-Commerce ProSuite.</h2>
                     <p>Detalles de la compra:</p>
 
                     <h3>Datos del cliente</h3>
